@@ -26,6 +26,18 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 - Tipografías alojadas: Archivo (títulos) y Figtree (textos), en assets/fonts. Íconos: sprite de Phosphor Icons (MIT)
   al inicio del body (`<symbol id="i-...">`).
 - Hero: escena SVG animada (cordillera, sol y carretera del logo). Sin guiones largos (—) en ningún texto.
+- Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
+  - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
+    es una capa a pantalla completa y la hamburguesa (dos `span.bl`) se transforma en X.
+  - Botones: ícono dentro de un círculo a la derecha, `scale(.97)` al presionar; los hover solo con mouse
+    (`(hover:hover) and (pointer:fine)`).
+  - Sección `.frase` bajo Sernatur: el párrafo con `data-scrub` se parte en palabras y se ilumina con el scroll
+    (claves `frase_t` y `frase_label`). Solo con `animation-timeline` y sin reduced-motion.
+  - Bento de servicios con `grid-auto-flow:dense` y foco de luz que sigue al mouse (`--mx`/`--my`).
+  - Preguntas frecuentes en líneas, con control `.mm` (más que gira a X).
+  - Blog: la primera tarjeta va a lo ancho; si al final sobra una tarjeta impar, también va a lo ancho (sin huecos).
+  - Entradas `.rv` con desenfoque suave; `prefers-reduced-motion` las deja quietas.
+  - index.html se edita directamente (ya no hay piezas aparte).
 
 ## Idiomas (español, inglés y portugués)
 

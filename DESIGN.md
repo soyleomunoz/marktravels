@@ -1,0 +1,35 @@
+# DESIGN.md · Mark Travels
+
+Sistema visual de la landing. Sirve para mantener el mismo estilo al agregar secciones o entradas del blog.
+
+## Atmósfera
+Oscura, sobria y con textura de grano fino. Transmite empresa de transporte ordenada: rutas, cordillera y carretera.
+Nada de degradados morados ni efectos neón.
+
+## Color
+- Fondo oscuro `--bg` (`#0c0d0e`), casi negro; superficies `--bg2` y `--bg3` un poco más claras.
+- Rojo de marca `#e3141f` (acciones principales, acentos); verde de marca `#00602e` y su versión legible `--green-tx`.
+- Un solo acento por bloque: rojo para acciones, verde para Sernatur y datos de confianza.
+- Modo claro: mismos tokens sobre fondo claro `#f6f6f3`, con el logo blanco.
+
+## Tipografía
+- Títulos: Archivo 800/900, interlineado ajustado y tracking negativo. Máximo 2 a 3 líneas en el hero.
+- Textos: Figtree 400 a 600, párrafos de máximo 62 a 65 caracteres, `text-wrap: pretty`.
+- Números con cifras tabulares.
+
+## Componentes
+- Nav en píldora flotante; menú móvil a pantalla completa.
+- Botones en píldora con ícono dentro de un círculo; `scale(.97)` al presionar.
+- Tarjetas con borde fino y anillo doble (`box-shadow` en capas) en lugar de sombras duras.
+- Bento de servicios sin huecos (`grid-auto-flow: dense`).
+- Preguntas frecuentes en líneas, sin cajas.
+
+## Movimiento
+- Curvas: `--ease-out: cubic-bezier(.23,1,.32,1)` y `--ease-io: cubic-bezier(.77,0,.175,1)`.
+- Solo `transform`, `opacity` y `filter` suave. Entradas de 0,9 s con escalonado de 80 ms.
+- Scroll: frase que se ilumina palabra por palabra y afiche que crece al entrar.
+- `prefers-reduced-motion: reduce` apaga movimiento y desenfoque.
+
+## Prohibido
+- Inventar cifras, testimonios o clientes.
+- Guiones largos en textos, emojis, etiquetas tipo "SECCIÓN 01".
