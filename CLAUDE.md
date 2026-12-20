@@ -1,0 +1,68 @@
+# Mark Travels · landing (index.html)
+
+Sitio de una sola página (HTML/CSS/JS puro, sin frameworks), publicado en GitHub Pages:
+https://soyleomunoz.github.io/marktravels/ (aún sin dominio propio). Desarrollado por GestixPro (Leonardo Muñoz).
+Responder y comentar en español. Cambios puntuales, con la ubicación exacta, sin reescribir archivos completos.
+
+## Empresa (datos reales, no inventar otros)
+
+- Mark Travels: transporte de pasajeros, encomiendas y traspasos entre locales, transporte de personal, turismo y viajes
+  especiales dentro y fuera de Chile. Base de operaciones en Santiago. Vans propias. Software propio de gestión de flota
+  y conductores (mencionarlo sin precios ni detalles técnicos).
+- Cliente principal: Supermercados Líder (transporte de personas y traspasos, que son encomiendas entre locales).
+- Registro Sernatur N° 110049 (siempre destacado). Instagram: https://www.instagram.com/marktravels.cl/
+- WhatsApp de cotizaciones y de Marco (postulaciones "Únete al equipo"): variables `WHATSAPP_EMPRESA` y
+  `WHATSAPP_MARCO` al inicio del script de index.html (hoy ambas +56 9 3745 9478, el número del afiche de Mendoza).
+- Último viaje de turismo: Mendoza, sábado 5 de diciembre (desayuno, Termas de Cacheuta, parrilla libre, chocolatería,
+  city tour; $89.000 por persona, abono $19.000). Al publicar un viaje nuevo, actualizar la sección `#turismo`.
+- Faltan para la política de privacidad: razón social, RUT, domicilio y correo. No inventarlos.
+- No inventar cifras de flota, testimonios, clientes ni certificaciones.
+
+## Diseño
+
+- Colores del logo: rojo #e00013 / #e3141f, verde #00602e, blanco y negro. Modo oscuro por defecto (logo oscuro,
+  `img/logo-dark-*`) y modo claro (logo sobre fondo blanco, `img/logo-light-*`), con el botón `#tema`
+  (se guarda en localStorage `mt-tema`). Las variables de cada modo están en `[data-theme="dark"]` y `[data-theme="light"]`.
+- Tipografías alojadas: Archivo (títulos) y Figtree (textos), en assets/fonts. Íconos: sprite de Phosphor Icons (MIT)
+  al inicio del body (`<symbol id="i-...">`).
+- Hero: escena SVG animada (cordillera, sol y carretera del logo). Sin guiones largos (—) en ningún texto.
+
+## Idiomas (español, inglés y portugués)
+
+- index.html (español) es la única fuente. Cada texto traducible lleva `data-i="clave"` (o `data-ia="atributo:clave"`)
+  y sus traducciones van en el objeto `I18N` del script (claves `js_*` = textos que usa el JavaScript; el español de esas
+  claves está en `ES`).
+- `python3 tools/generar_idiomas.py` genera en/index.html y pt/index.html (también lo hace la acción
+  "Generar idiomas" en cada push que cambie index.html). Nunca editar en/ ni pt/ a mano.
+- Al agregar un texto nuevo: ponerle `data-i`, agregar la clave en `I18N.en` y `I18N.pt`, y regenerar.
+- Las rutas son relativas; el generador antepone `../` en en/ y pt/ (fuera de los `<script>`). En JS se usa `RAIZ`.
+- El blog y la política de privacidad se publican solo en español (en/ y pt/ muestran un aviso).
+
+## Blog (entrada nueva cada lunes)
+
+- Artículos en `const ARTICLES = {...}` de index.html (única fuente de verdad) y su tarjeta en `#blog-grid`
+  (la primera tarjeta es la destacada). El modal agrega al final el llamado a WhatsApp y la publicidad de GestixPro.
+- Artículo nuevo: agregarlo AL INICIO de ARTICLES y su tarjeta como PRIMER `<article class="blog-card">`, crear la portada
+  con `python3 tools/portada.py <slug> "<Categoría>" "<Título>"` (img/blog/<slug>.jpg) y ejecutar
+  `python3 tools/blog_estatico.py` (genera blog/<slug>.html, og/blog/<slug>.jpg, sitemap.xml, robots.txt y llms.txt).
+  Si Playwright no tiene Chromium, ambos scripts usan el navegador de la variable `CHROME`.
+- La entrada semanal la publica una tarea programada; su instrucción está en tools/blog-semanal.md.
+
+## Regla fija: publicidad de GestixPro en el blog (sitio de cliente)
+
+Cada artículo termina con la caja de publicidad de GestixPro (bloque estándar de kenpochile, rubensantosclass y
+makeupcolorive): en el modal (función `anuncioGx`, CSS `#gx-anuncio-css`) y en cada blog/<slug>.html
+(`publicidad_html` y CSS en `fuentes_html` de tools/blog.config.json). Su WhatsApp es el de GestixPro
+(`GX_WHATSAPP` = 56975233425), nunca el de Mark Travels, y sus clics no disparan eventos de medición del cliente.
+
+## Publicidad y medición
+
+`TRACKING` al inicio del script: todos vacíos (no se carga nada ni aparece el aviso de cookies). Con IDs, aparece el aviso
+y la política muestra la versión correspondiente.
+
+## Dominio pendiente
+
+Hoy todo apunta a https://soyleomunoz.github.io/marktravels/. Al conectar un dominio: crear CNAME, cambiar las URLs absolutas
+del `<head>` de index.html, `SITIO` en tools/generar_idiomas.py y `site` en tools/blog.config.json, las rutas absolutas
+`/marktravels/` de 404.html, y regenerar idiomas y blog. IndexNow (workflow indexnow.yml y la clave `<32 hex>.txt` de la raíz)
+queda en pausa hasta que exista el CNAME; nunca borrar la clave ni tools/indexnow.py.

@@ -1,0 +1,22 @@
+# Mark Travels
+
+> Mark Travels es una empresa chilena de transporte y turismo con base de operaciones en Santiago. Ofrece transporte de pasajeros, encomiendas y traspasos entre locales, transporte de personal para empresas, turismo y viajes especiales dentro y fuera de Chile. Cuenta con vans propias, un software propio de gestión de flota y conductores, y está inscrita en el Registro Nacional de Prestadores de Servicios Turísticos de Sernatur con el N° 110049. Su cliente principal es Supermercados Líder.
+
+- Base de operaciones: Santiago, Chile
+- WhatsApp: +56 9 3745 9478
+- Instagram: https://www.instagram.com/marktravels.cl/
+- Registro Sernatur N° 110049
+- Última salida de turismo: Mendoza, Argentina (sábado 5 de diciembre)
+- Sitio disponible en español, inglés (/en/) y portugués (/pt/)
+
+## Páginas principales
+
+- [Inicio](https://soyleomunoz.github.io/marktravels/): servicios, registro Sernatur, cliente Líder, turismo, flota y software, cómo cotizar, únete al equipo (postulación de conductores), blog, preguntas frecuentes y contacto
+- [English](https://soyleomunoz.github.io/marktravels/en/): versión en inglés
+- [Português](https://soyleomunoz.github.io/marktravels/pt/): versão em português
+
+## Blog de viajes y transporte
+
+- [Registro Sernatur: qué es y por qué revisarlo antes de contratar un viaje](https://soyleomunoz.github.io/marktravels/blog/registro-sernatur-que-es-y-por-que-revisarlo.html): Antes de pagar un tour, conviene saber quién lo organiza. Te contamos qué es el registro de Sernatur y cómo usarlo a tu favor.
+- [Viajar de Santiago a Mendoza por el día: lo que conviene saber](https://soyleomunoz.github.io/marktravels/blog/viajar-de-santiago-a-mendoza-por-el-dia.html): Documentos, horarios y cómo aprovechar una escapada a Mendoza sin preocuparte del camino.
+- [Transporte de personal: qué revisar antes de contratar un servicio para tu empresa](https://soyleomunoz.github.io/marktravels/blog/transporte-de-personal-que-revisar-antes-de-contratar.html): Licencias, vehículos, coordinación y respaldo de cada viaje: la lista para elegir bien a quien traslada a tu equipo.
