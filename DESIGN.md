@@ -19,8 +19,8 @@ Nada de degradados morados ni efectos neón.
 - Números con cifras tabulares.
 
 ## Hero
-Composición del logo sin la palabra MARK: cordillera natural con crestas verdes irregulares, nieve y parte baja blanca,
-y sol con borde rojo e interior blanco, iguales en ambos modos, arriba; texto a la izquierda
+Composición del logo sin la palabra MARK: cordillera imponente con roca verde en las crestas y nieve blanca continua
+(sin polígonos ni triángulos), sol con borde rojo e interior blanco, iguales en ambos modos, arriba; texto a la izquierda
 en el lugar de MARK, carretera negra con líneas blancas abajo, curvándose hacia la derecha.
 
 ## Componentes

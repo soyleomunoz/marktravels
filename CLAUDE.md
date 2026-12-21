@@ -33,11 +33,11 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   el arco rojo del sol asomando y las aves (`svg.esc-cordillera`); abajo la carretera negra con bordes y líneas blancas
   (`svg.esc-ruta`). El texto y los botones van alineados a la izquierda, donde en el logo está MARK. Alturas en
   `--cord-h` y `--ruta-h`. La geometría se genera con un script (curva de Bézier); no editar los puntos a mano.
-- Montañas (pedido de Leonardo, 21 dic 2026, último ajuste): cordillera natural e imponente con el carácter del logo:
-  crestas irregulares, borde de las cimas en verde #0c502b con lenguas que bajan por la ladera, vetas de nieve y la
-  parte baja blanca. Sol con borde rojo e interior blanco. Iguales en modo oscuro y claro (`--mt`, `--snow` y
-  `--sun-fill` valen lo mismo en ambos). Se generan con `tools/cordillera_natural.py` (semilla fija); el texto del hero
-  va bajo la cordillera (`--cord-h`). `tools/trazar_logo.py` queda como referencia del trazado del logo.
+- Montañas (pedido de Leonardo, 21 dic 2026, último ajuste): silueta imponente con roca verde #0c502b en las crestas y
+  nieve blanca continua en las laderas. Prohibido: low poly, triángulos, polígonos o fragmentos verdes dentro de la
+  nieve y cortes angulares. El borde roca/nieve es una curva orgánica y la nieve lleva solo una sombra suave degradada
+  (`#g-sombra`) para dar volumen. Sol con borde rojo e interior blanco. Iguales en modo oscuro y claro. Se generan con
+  `tools/cordillera_suave.py` (semilla fija). `tools/trazar_logo.py` queda como referencia del trazado del logo.
   Sin guiones largos (—) en ningún texto.
 - Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
   - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
