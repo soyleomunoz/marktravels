@@ -957,7 +957,16 @@ body.cambiando{opacity:.55;transition:opacity .2s}
   <div class="wrap">
     <h2 class="h2 rv" id="blog-t" data-i="blog_t">Para viajar e se deslocar melhor</h2>
     <div class="blog-grid" id="blog-grid">
-      <article class="blog-card rv" data-article="sernatur" aria-label="Registro Sernatur: qué es y por qué revisarlo antes de contratar un viaje">
+      <article class="blog-card rv" data-article="traspasos" aria-label="Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho">
+        <div class="thumb"><img src="../img/blog/traspasos-entre-locales-como-ordenarlos.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Portada del artículo sobre traspasos entre locales"></div>
+        <div class="cuerpo">
+          <p class="meta"><b>Encomiendas</b> · 21 de diciembre de 2026 · 5 min</p>
+          <h3>Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho</h3>
+          <p>Mover mercadería entre sucursales parece simple hasta que algo no llega. Te contamos cómo coordinar un traspaso y qué cambió en la guía de despacho.</p>
+        </div>
+        <a href="../blog/traspasos-entre-locales-como-ordenarlos.html" class="blog-link" data-article="traspasos" aria-hidden="true" tabindex="-1">Leer</a>
+      </article>
+      <article class="blog-card rv d1" data-article="sernatur" aria-label="Registro Sernatur: qué es y por qué revisarlo antes de contratar un viaje">
         <div class="thumb"><img src="../img/blog/registro-sernatur-que-es-y-por-que-revisarlo.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Portada del artículo sobre el Registro Sernatur"></div>
         <div class="cuerpo">
           <p class="meta"><b>Turismo</b> · 20 de diciembre de 2026 · 5 min</p>
@@ -966,7 +975,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
         </div>
         <a href="../blog/registro-sernatur-que-es-y-por-que-revisarlo.html" class="blog-link" data-article="sernatur" aria-hidden="true" tabindex="-1">Leer</a>
       </article>
-      <article class="blog-card rv d1" data-article="mendoza" aria-label="Viajar de Santiago a Mendoza por el día: lo que conviene saber">
+      <article class="blog-card rv d2" data-article="mendoza" aria-label="Viajar de Santiago a Mendoza por el día: lo que conviene saber">
         <div class="thumb"><img src="../img/blog/viajar-de-santiago-a-mendoza-por-el-dia.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Portada del artículo sobre viajar a Mendoza por el día"></div>
         <div class="cuerpo">
           <p class="meta"><b>Viajes</b> · 20 de diciembre de 2026 · 5 min</p>
@@ -975,7 +984,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
         </div>
         <a href="../blog/viajar-de-santiago-a-mendoza-por-el-dia.html" class="blog-link" data-article="mendoza" aria-hidden="true" tabindex="-1">Leer</a>
       </article>
-      <article class="blog-card rv d2" data-article="personal" aria-label="Transporte de personal: qué revisar antes de contratar un servicio para tu empresa">
+      <article class="blog-card rv d3" data-article="personal" aria-label="Transporte de personal: qué revisar antes de contratar un servicio para tu empresa">
         <div class="thumb"><img src="../img/blog/transporte-de-personal-que-revisar-antes-de-contratar.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Portada del artículo sobre transporte de personal"></div>
         <div class="cuerpo">
           <p class="meta"><b>Empresas</b> · 20 de diciembre de 2026 · 5 min</p>
@@ -1390,6 +1399,60 @@ body.cambiando{opacity:.55;transition:opacity .2s}
      Artículo nuevo: agregarlo AL INICIO, con su tarjeta como primer <article> de #blog-grid,
      su portada en img/blog/<slug>.jpg (tools/portada.py) y luego ejecutar tools/blog_estatico.py. */
   const ARTICLES = {
+    traspasos: {
+      slug: 'traspasos-entre-locales-como-ordenarlos',
+      fecha: '2026-12-21',
+      lectura: 5,
+      cat: 'Encomiendas',
+      cover: 'img/blog/traspasos-entre-locales-como-ordenarlos.jpg',
+      title: 'Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho',
+      resumen: 'Mover mercadería entre sucursales parece simple hasta que algo no llega. Te contamos cómo coordinar un traspaso y qué cambió en la guía de despacho.',
+      html: `<p>Si tu empresa tiene más de un local, sabes que la mercadería no siempre está donde se necesita. Un local se queda sin stock de un producto que en otro sobra, una sucursal recibe un pedido grande y otra tiene el espacio, o simplemente hay que redistribuir antes de un fin de semana largo. Ese movimiento de productos entre locales de la misma empresa es lo que en el comercio se conoce como traspaso.</p>
+<p>En Mark Travels hacemos traspasos todos los días. Nuestro cliente principal es Supermercados Líder, y además de trasladar personas, movemos encomiendas y mercadería entre sus locales. En este artículo te contamos qué hace que un traspaso salga bien y qué cambió este año en la guía de despacho.</p>
+<h4>Qué es un traspaso y por qué se complica</h4>
+<p>En el papel parece simple: algo sale de un local y llega a otro. En la práctica, cada traspaso involucra a varias personas. Alguien pide el producto, alguien lo prepara, alguien lo transporta y alguien lo recibe. Si en cualquiera de esos pasos falta información, aparecen los problemas de siempre: cajas que llegan al local equivocado, productos que nadie sabe quién recibió o diferencias entre lo que salió y lo que llegó.</p>
+<p>Por eso, más que la distancia, lo que define un buen traspaso es la coordinación.</p>
+<h4>Antes de que salga el vehículo</h4>
+<p>La mayoría de los errores se evitan antes de cargar. Estos son los puntos que conviene dejar resueltos:</p>
+<ul>
+<li><strong>Origen y destino exactos:</strong> no basta con el nombre del local. Conviene tener la dirección y el punto de entrega (andén, bodega, acceso de proveedores).</li>
+<li><strong>Quién entrega y quién recibe:</strong> un nombre y un teléfono en cada punta. Si el encargado cambia de turno, que el reemplazo lo sepa.</li>
+<li><strong>Detalle de lo que viaja:</strong> cantidad de bultos y una descripción clara. Si hay productos frágiles, refrigerados o de valor, dilo desde el inicio.</li>
+<li><strong>Horario de recepción:</strong> muchos locales reciben solo en ciertas franjas. Llegar fuera de horario significa esperar o volver.</li>
+<li><strong>Documentación lista:</strong> la guía de despacho emitida antes de salir, con los datos correctos (más abajo te contamos qué pide hoy).</li>
+</ul>
+<h4>Durante el traslado</h4>
+<p>Un traspaso no es solo manejar de un punto a otro. En Mark Travels cada viaje sale con el vehículo asignado y el conductor coordinado, y se avisa el inicio y el término del recorrido al encargado de cada local. Así, quien espera la mercadería sabe cuándo salió y cuándo va a llegar, sin tener que llamar para preguntar.</p>
+<p>Ese registro lo llevamos en nuestro software propio de gestión de flota y conductores. Para el cliente, la ventaja es simple: si hay una duda sobre un traspaso, hay dónde revisarlo.</p>
+<p>También importa el vehículo. Nuestras vans propias permiten mover más bultos en un solo viaje y cuidar mejor la carga que en un auto particular, lo que se nota cuando el traspaso es urgente o voluminoso.</p>
+<h4>Al llegar al local de destino</h4>
+<p>La entrega es el momento en que el traspaso se cierra. Para que no queden cabos sueltos:</p>
+<ul>
+<li>Cuenta los bultos frente a quien recibe y compáralos con la guía.</li>
+<li>Si algo llega dañado o falta, déjalo anotado en el momento, no al día siguiente.</li>
+<li>Pide que la recepción quede firmada o registrada por la persona responsable.</li>
+<li>Avisa al local de origen que la entrega se completó.</li>
+</ul>
+<h4>Qué cambió en la guía de despacho</h4>
+<p>Los traspasos entre locales se documentan con guía de despacho electrónica. Este año el Servicio de Impuestos Internos (SII) actualizó lo que debe incluir esa guía. Según el propio SII, la norma rige desde el <strong>1 de noviembre de 2026</strong> (Resolución Exenta N° 154 de 2025, cuya entrada en vigor se postergó con la Resolución Exenta N° 52 de 2026).</p>
+<p>De acuerdo con lo informado por el SII, la guía ahora debe traer más información sobre el traslado:</p>
+<ul>
+<li>Dirección exacta de origen y de destino.</li>
+<li>Datos del chofer, RUT del transportista y patente del vehículo.</li>
+<li>Cantidad, peso, volumen y valores unitarios de los bienes.</li>
+<li>El tipo de traslado, distinguiendo entre ventas y movimientos internos, como un traspaso entre locales.</li>
+<li>Fecha y hora de inicio efectivo en los traslados prolongados.</li>
+</ul>
+<p>En la práctica, esto significa que el transporte y la documentación tienen que conversar: quien emite la guía necesita saber de antemano qué vehículo y qué conductor harán el viaje. Cada empresa tiene su propia situación tributaria, así que te recomendamos revisar los detalles con tu contador o directamente en el sitio del SII.</p>
+<h4>Cuándo conviene externalizar los traspasos</h4>
+<p>Si tus traspasos son esporádicos, quizás los resuelvas con tu propio equipo. Pero cuando se vuelven diarios, entre varios locales y con horarios ajustados, tener un servicio dedicado ayuda a que la operación no dependa de quién esté disponible ese día. Algunas preguntas útiles para decidir:</p>
+<ul>
+<li>¿Cuántos traspasos hacen a la semana y entre cuántos locales?</li>
+<li>¿Quién los hace hoy, y qué deja de hacer mientras maneja?</li>
+<li>¿Saben siempre dónde va cada traspaso y quién lo recibió?</li>
+</ul>
+<p>Si estás pensando en ordenar los traspasos o encomiendas entre tus locales en Santiago, escríbenos por WhatsApp y te contamos cómo lo coordinamos.</p>`
+    },
     sernatur: {
       slug: 'registro-sernatur-que-es-y-por-que-revisarlo',
       fecha: '2026-12-20',
