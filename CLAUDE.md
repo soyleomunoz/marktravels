@@ -38,6 +38,9 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   nieve y cortes angulares. El borde roca/nieve es una curva orgánica y la nieve lleva solo una sombra suave degradada
   (`#g-sombra`) para dar volumen. Sol con borde rojo e interior blanco. Iguales en modo oscuro y claro. Se generan con
   `tools/cordillera_suave.py` (semilla fija). `tools/trazar_logo.py` queda como referencia del trazado del logo.
+- Cóndores (pedido de Leonardo, 21 dic 2026): tres siluetas de cóndor (alas largas con plumas abiertas en las puntas
+  y collar blanco), pequeñas, siempre por delante de la cordillera (al final del svg) y planeando con `@keyframes planea`.
+  Colores `--condor` y `--condor-collar`, iguales en ambos modos.
   Sin guiones largos (—) en ningún texto.
 - Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
   - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
