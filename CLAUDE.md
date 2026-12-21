@@ -33,14 +33,11 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   el arco rojo del sol asomando y las aves (`svg.esc-cordillera`); abajo la carretera negra con bordes y líneas blancas
   (`svg.esc-ruta`). El texto y los botones van alineados a la izquierda, donde en el logo está MARK. Alturas en
   `--cord-h` y `--ruta-h`. La geometría se genera con un script (curva de Bézier); no editar los puntos a mano.
-- Montañas (pedido de Leonardo, 21 dic 2026, último ajuste): silueta imponente con roca verde #0c502b en las crestas y
-  nieve blanca continua en las laderas. Prohibido: low poly, triángulos, polígonos o fragmentos verdes dentro de la
-  nieve y cortes angulares. El borde roca/nieve es una curva orgánica y la nieve lleva solo una sombra suave degradada
-  (`#g-sombra`) para dar volumen. Sol con borde rojo e interior blanco. Iguales en modo oscuro y claro. Se generan con
-  `tools/cordillera_suave.py` (semilla fija). `tools/trazar_logo.py` queda como referencia del trazado del logo.
-- Cóndores (pedido de Leonardo, 21 dic 2026): tres siluetas de cóndor (alas largas con plumas abiertas en las puntas
-  y collar blanco), pequeñas, siempre por delante de la cordillera (al final del svg) y planeando con `@keyframes planea`.
-  Colores `--condor` y `--condor-collar`, iguales en ambos modos.
+- Montañas (pedido de Leonardo, 21 dic 2026, último ajuste, con imagen del logo): exactamente la cordillera, el sol y los
+  2 cóndores del logo, trazados con `tools/trazar_logo.py` (verde #0c502b con su nieve blanca, sol con borde rojo e
+  interior blanco). viewBox 0 138 1840 264 con `meet`: se ve el dibujo completo, sin recortes ni deformación. La cima
+  queda siempre bajo el menú (el svg empieza en `--nav-h + 28px`). Montañas iguales en ambos modos; los cóndores son
+  negros en modo claro y gris claro en oscuro para que se vean.
   Sin guiones largos (—) en ningún texto.
 - Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
   - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
