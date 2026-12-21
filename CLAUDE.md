@@ -25,7 +25,11 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   (se guarda en localStorage `mt-tema`). Las variables de cada modo están en `[data-theme="dark"]` y `[data-theme="light"]`.
 - Tipografías alojadas: Archivo (títulos) y Figtree (textos), en assets/fonts. Íconos: sprite de Phosphor Icons (MIT)
   al inicio del body (`<symbol id="i-...">`).
-- Hero: escena SVG animada (cordillera, sol y carretera del logo). Sin guiones largos (—) en ningún texto.
+- Hero: igual al logo sin la palabra MARK (pedido de Leonardo, 21 dic 2026). Arriba la cordillera verde con vetas de nieve,
+  el arco rojo del sol asomando y las aves (`svg.esc-cordillera`); abajo la carretera negra con bordes y líneas blancas
+  (`svg.esc-ruta`). El texto y los botones van alineados a la izquierda, donde en el logo está MARK. Alturas en
+  `--cord-h` y `--ruta-h`. La geometría se genera con un script (curva de Bézier); no editar los puntos a mano.
+  Sin guiones largos (—) en ningún texto.
 - Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
   - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
     es una capa a pantalla completa y la hamburguesa (dos `span.bl`) se transforma en X.

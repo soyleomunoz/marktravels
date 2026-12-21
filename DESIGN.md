@@ -17,6 +17,10 @@ Nada de degradados morados ni efectos neón.
 - Textos: Figtree 400 a 600, párrafos de máximo 62 a 65 caracteres, `text-wrap: pretty`.
 - Números con cifras tabulares.
 
+## Hero
+Composición del logo sin la palabra MARK: cordillera verde con nieve y sol rojo en arco arriba, texto a la izquierda
+en el lugar de MARK, carretera negra con líneas blancas abajo, curvándose hacia la derecha.
+
 ## Componentes
 - Nav en píldora flotante; menú móvil a pantalla completa.
 - Botones en píldora con ícono dentro de un círculo; `scale(.97)` al presionar.

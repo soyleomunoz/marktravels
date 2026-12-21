@@ -237,10 +237,10 @@ var IDIOMA_PAGINA = "en";
   --red:#e3141f;--red-h:#f2303a;--red-tx:#ff5a61;
   --green:#00602e;--green-tx:#3cc47a;--green-soft:rgba(0,96,46,.28);
   --on-red:#ffffff;
-  --sky-a:#0b1119;--sky-b:#1c1014;--sun:#e3141f;
-  --mt-far:#123d27;--mt-mid:#0d2f1d;--mt-near:#08200f;--snow:#cfd6d2;
-  --ground:#0b100d;--road:#17191b;--road-edge:#2b2f31;--road-line:#f4f2ee;
-  --scrim:linear-gradient(90deg,rgba(12,13,14,.94) 0%,rgba(12,13,14,.78) 38%,rgba(12,13,14,.15) 70%,rgba(12,13,14,0) 100%);
+  --sky-a:#0c0d0e;--sky-b:#0c0d0e;--sun:#e3141f;
+  --mt:#1b6337;--snow:#eef2ef;--bird:#c9cdd0;
+  --road:#060708;--road-line:#f4f2ee;
+  --scrim:none;
   --shadow:0 24px 60px -28px rgba(0,0,0,.75);
   --logo-dark:block;--logo-light:none;
   --grano:.07;--shell:rgba(255,255,255,.035);--hi:inset 0 1px 0 rgba(255,255,255,.06);
@@ -253,10 +253,10 @@ var IDIOMA_PAGINA = "en";
   --red:#c8101b;--red-h:#ad0d17;--red-tx:#b00d17;
   --green:#00602e;--green-tx:#00602e;--green-soft:rgba(0,96,46,.12);
   --on-red:#ffffff;
-  --sky-a:#dfe8ea;--sky-b:#f8e3df;--sun:#e00013;
-  --mt-far:#4f8c66;--mt-mid:#1f6b42;--mt-near:#00602e;--snow:#ffffff;
-  --ground:#d9ddd5;--road:#2a2d2f;--road-edge:#3a3e41;--road-line:#f7f6f2;
-  --scrim:linear-gradient(90deg,rgba(246,246,243,.97) 0%,rgba(246,246,243,.84) 38%,rgba(246,246,243,.2) 70%,rgba(246,246,243,0) 100%);
+  --sky-a:#f6f6f3;--sky-b:#f6f6f3;--sun:#e00013;
+  --mt:#1d6a3a;--snow:#ffffff;--bird:#1a1a1a;
+  --road:#111213;--road-line:#ffffff;
+  --scrim:none;
   --shadow:0 24px 60px -30px rgba(20,30,25,.35);
   --logo-dark:none;--logo-light:block;
   --grano:.05;--shell:rgba(12,13,14,.035);--hi:inset 0 1px 0 rgba(255,255,255,.7);
@@ -351,10 +351,13 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 @media (max-width:380px){.idioma{padding:0 6px;font-size:.7rem}.marca img{height:30px}}
 
 /* ============ Hero ============ */
-.hero{position:relative;min-height:100dvh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + 52px) 0 80px}
-.escena{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.hero{--cord-h:clamp(190px,21vw,310px);--ruta-h:clamp(210px,23vw,350px);position:relative;min-height:min(100dvh, calc(var(--nav-h) + var(--cord-h) + 640px));display:flex;align-items:flex-start;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + 6px + var(--cord-h)) 0 calc(var(--ruta-h) * .5)}
+.hero > .wrap{width:100%}
+.escena{position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
+.esc-cordillera{position:absolute;left:0;top:calc(var(--nav-h) + 18px);width:100%;height:var(--cord-h)}
+.esc-ruta{position:absolute;left:0;bottom:0;width:100%;height:var(--ruta-h)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scrim);pointer-events:none}
-.hero__tx{max-width:820px}
+.hero__tx{max-width:820px;margin-right:auto}
 .hero h1{font-size:clamp(2.5rem,5.2vw,3.9rem);font-weight:900;letter-spacing:-.035em;line-height:1.02}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .hero h1 .w > span{display:inline-block}
@@ -366,23 +369,19 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .carretera-borde{stroke-dasharray:12 14;animation:avanza 0.9s linear infinite}
 @keyframes avanza{to{stroke-dashoffset:-104}}
 .sol{transform-box:fill-box;transform-origin:center;animation:sale 2.4s var(--ease) .2s both}
+.carretera-borde{stroke-dasharray:none;animation:none}
 @keyframes sale{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}
-.halo{transform-box:fill-box;transform-origin:center;animation:late 6s ease-in-out infinite}
 @keyframes late{0%,100%{opacity:.32;transform:scale(1)}50%{opacity:.55;transform:scale(1.06)}}
 .ave{animation:vuela 16s linear infinite}
 .ave.b{animation-duration:22s;animation-delay:-8s}
 @keyframes vuela{0%{transform:translateX(-160px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(260px);opacity:0}}
 .capa{transition:transform .9s var(--ease)}
-.luz{transform-box:fill-box;transform-origin:50% 50%;animation:luces 3.6s ease-in infinite}
-.luz.b{animation-delay:1.8s}
-@keyframes luces{0%{transform:translate(0,0) scale(1);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.08);opacity:0}}
 .hero .entra{opacity:0;transform:translateY(18px);animation:entra .9s var(--ease) forwards}
 .hero h1 .w > span{transform:translateY(105%);animation:sube 1s var(--ease) forwards}
 @keyframes sube{to{transform:none}}
 @keyframes entra{to{opacity:1;transform:none}}
 @media (max-width:760px){
-  .hero{align-items:flex-start;padding-top:calc(var(--nav-h) + 34px);min-height:100svh}
-  .hero::before{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 40%,transparent 62%)}
+  .hero{--cord-h:170px;--ruta-h:200px;min-height:min(100svh, calc(var(--nav-h) + var(--cord-h) + 640px));padding-bottom:calc(var(--ruta-h) * .62)}
 }
 
 /* ============ Sernatur ============ */
@@ -678,7 +677,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none;filter:none}
   .hero .entra,.hero h1 .w > span{opacity:1;transform:none}
-  .carretera-linea,.carretera-borde,.luz,.ave{animation:none!important}
+  .carretera-linea,.carretera-borde,.ave{animation:none!important}
 }
 </style>
 <style id="gx-anuncio-css">/* GestixPro · publicidad al final de cada artículo del blog (bloque estándar de los sitios de clientes) */@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(../assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(../assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}#article-modal-body .gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}#article-modal-body .gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}#article-modal-body .gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}#article-modal-body .gx-ad .gx-logo b{font-weight:800;color:#00c2e0}#article-modal-body .gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}#article-modal-body .gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}#article-modal-body .gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}#article-modal-body .gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}#article-modal-body .gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}#article-modal-body .gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){.gx-ad,.gx-ad::after{animation:none}}@media (max-width:420px){#article-modal-body .gx-ad .gx-logo{font-size:1.05rem}#article-modal-body .gx-ad{padding:10px 12px}}</style>
@@ -723,40 +722,30 @@ body.cambiando{opacity:.55;transition:opacity .2s}
 <main id="contenido">
 <!-- ============ HERO: escena animada de cordillera y carretera (colores del logo) ============ -->
 <section class="hero" id="inicio" aria-labelledby="hero-t">
-  <svg class="escena" id="escena" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="var(--sky-a)"/><stop offset=".72" stop-color="var(--sky-b)"/>
-      </linearGradient>
-      <radialGradient id="resplandor"><stop offset="0" stop-color="var(--sun)" stop-opacity=".55"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
-      <radialGradient id="faroR"><stop offset="0" stop-color="#ff2a33"/><stop offset="1" stop-color="#ff2a33" stop-opacity="0"/></radialGradient>
-      <linearGradient id="asfalto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--road)" stop-opacity=".75"/><stop offset="1" stop-color="var(--road)"/></linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="url(#cielo)"/>
-    <g class="capa" data-prof="6">
-      <circle class="halo" cx="1150" cy="520" r="330" fill="url(#resplandor)"/>
-      <circle class="sol" cx="1150" cy="520" r="150" fill="var(--sun)"/>
-    </g>
-    <g class="ave"><path d="M1290 230 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="var(--mu)" stroke-width="3" stroke-linecap="round"/></g>
-    <g class="ave b"><path d="M1340 196 q7 -7 14 0 q7 -7 14 0" fill="none" stroke="var(--mu)" stroke-width="2.5" stroke-linecap="round"/></g>
-    <g class="capa" data-prof="10">
-      <path d="M0 610 L120 480 L210 545 L330 410 L430 505 L560 365 L690 485 L800 425 L930 525 L1040 385 L1150 478 L1265 335 L1400 470 L1500 412 L1600 480 L1600 900 L0 900Z" fill="var(--mt-far)"/>
-      <path d="M523 397 L560 365 L597 396 L578 392 L560 404 L541 393Z M1230 365 L1265 335 L1300 368 L1281 363 L1265 376 L1248 366Z M1008 413 L1040 385 L1071 412 L1055 409 L1040 420 L1024 410Z M300 437 L330 410 L359 436 L344 433 L330 444 L316 435Z" fill="var(--snow)" opacity=".85"/>
-    </g>
-    <g class="capa" data-prof="18">
-      <path d="M0 668 L150 575 L260 625 L420 528 L560 612 L700 552 L860 622 L980 570 L1085 612 L1205 552 L1330 618 L1460 566 L1600 628 V900 H0Z" fill="var(--mt-mid)"/>
-    </g>
-    <g class="capa" data-prof="26">
-      <path d="M0 770 C 300 650, 640 640, 920 600 S 1330 585, 1600 650 V900 H0Z" fill="var(--mt-near)"/>
-      <path d="M0 830 C 360 760, 700 700, 1000 640 S 1360 640, 1600 700 V900 H0Z" fill="var(--ground)"/>
-      <path d="M1146 568 C 1110 630, 960 700, 820 900 L1480 900 C 1300 720, 1190 640, 1156 568Z" fill="url(#asfalto)"/>
-      <path class="carretera-borde" d="M1147 572 C 1112 634, 966 704, 836 900" fill="none" stroke="var(--road-line)" stroke-opacity=".55" stroke-width="3"/>
-      <path class="carretera-borde" d="M1155 572 C 1188 642, 1294 722, 1462 900" fill="none" stroke="var(--road-line)" stroke-opacity=".55" stroke-width="3"/>
-      <path class="carretera-linea" d="M1151 570 C 1150 635, 1130 710, 1150 900" fill="none" stroke="var(--road-line)" stroke-width="7" stroke-linecap="round"/>
-      <g class="luz" style="--dx:-95px;--dy:-300px"><circle cx="1238" cy="868" r="10" fill="url(#faroR)"/><circle cx="1278" cy="868" r="10" fill="url(#faroR)"/></g>
-      <g class="luz b" style="--dx:-40px;--dy:-300px"><circle cx="1180" cy="868" r="9" fill="url(#faroR)"/><circle cx="1216" cy="868" r="9" fill="url(#faroR)"/></g>
-    </g>
-  </svg>
+  <div class="escena" id="escena" aria-hidden="true">
+    <svg class="esc-cordillera" viewBox="0 100 1600 330" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <linearGradient id="pie" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="m-pie" maskUnits="userSpaceOnUse" x="0" y="100" width="1600" height="330"><rect x="0" y="100" width="1600" height="325" fill="url(#pie)"/></mask>
+      </defs>
+      <g class="capa" data-prof="6"><circle class="sol" cx="800" cy="318" r="100" fill="none" stroke="var(--sun)" stroke-width="13"/></g>
+      <g class="ave"><path d="M1395 140 q13 -14 26 0 q13 -14 26 0" fill="none" stroke="var(--bird)" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="ave b"><path d="M1462 176 q9 -10 18 0 q9 -10 18 0" fill="none" stroke="var(--bird)" stroke-width="3.2" stroke-linecap="round"/></g>
+      <g class="capa" data-prof="12"><path d="M0 370 L60 372 L180 288 L252 322 L410 184 L540 300 L625 262 L705 318 L800 334 L885 316 L1000 232 L1080 270 L1170 118 L1300 262 L1360 238 L1470 320 L1540 300 L1600 370 L1600 430 L0 430Z" fill="var(--bg)" class="tapa"/></g>
+      <g class="capa" data-prof="12" mask="url(#m-pie)">
+        <path d="M0 370 L60 372 L180 288 L252 322 L410 184 L540 300 L625 262 L705 318 L800 334 L885 316 L1000 232 L1080 270 L1170 118 L1300 262 L1360 238 L1470 320 L1540 300 L1600 370 L1600 430 L0 430Z" fill="var(--mt)"/>
+        <path d="M180 292 L170 304 L166 311 L155 323 L151 330 M184 296 L190 303 L193 308 L199 315 L202 320 M410 188 L386 216 L376 233 L353 261 L343 278 M414 192 L429 209 L435 220 L450 237 L456 248 M625 266 L613 280 L608 288 L596 302 L591 311 M629 270 L636 279 L639 284 L647 293 L650 298 M1000 236 L981 258 L974 271 L955 293 L947 306 M1004 240 L1016 254 L1020 262 L1032 275 L1037 284 M1170 122 L1136 162 L1122 186 L1088 226 L1074 250 M1174 126 L1195 151 L1204 166 L1225 190 L1234 205 M1360 242 L1343 262 L1336 274 L1319 294 L1312 306 M1364 246 L1375 258 L1379 266 L1389 278 L1394 286 M1540 304 L1532 314 L1528 320 L1520 330 L1516 336 M1544 308 L1549 314 L1551 318 L1557 324 L1559 328" fill="none" stroke="var(--snow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+      </g>
+    </svg>
+    <svg class="esc-ruta" viewBox="0 540 1600 360" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <g class="capa" data-prof="22">
+        <path d="M141.5,1181.7 163.5,1176.5 185.2,1171.2 206.8,1165.8 228.1,1160.2 249.2,1154.6 270.1,1148.9 290.7,1143.1 311.1,1137.3 331.4,1131.3 351.4,1125.2 371.2,1119.1 390.8,1112.8 410.1,1106.5 429.3,1100.2 448.3,1093.7 467.1,1087.2 485.8,1080.6 504.2,1073.9 522.4,1067.2 540.5,1060.4 558.4,1053.5 576.1,1046.6 593.7,1039.7 611.0,1032.7 628.3,1025.6 645.3,1018.5 662.2,1011.3 679.0,1004.1 695.6,996.9 712.1,989.6 728.4,982.3 744.6,974.9 760.6,967.5 776.5,960.1 792.3,952.7 808.0,945.2 823.5,937.8 839.0,930.2 854.3,922.7 869.5,915.2 884.6,907.6 899.6,900.1 914.6,892.5 929.4,884.9 944.1,877.3 958.8,869.7 973.4,862.1 987.9,854.5 1002.3,846.9 1016.7,839.3 1031.0,831.7 1045.3,824.1 1059.5,816.5 1073.6,809.0 1087.7,801.4 1101.8,793.9 1115.8,786.4 1129.8,778.9 1143.8,771.4 1157.7,763.9 1171.6,756.5 1185.5,749.1 1199.4,741.7 1213.3,734.4 1227.2,727.1 1241.1,719.8 1255.0,712.5 1268.9,705.3 1282.8,698.2 1296.7,691.0 1310.7,684.0 1324.7,676.9 1338.7,670.0 1352.7,663.0 1366.8,656.2 1380.9,649.4 1395.1,642.6 1409.3,635.9 1423.6,629.3 1438.0,622.8 1452.4,616.3 1466.9,609.9 1481.4,603.6 1496.1,597.4 1510.8,591.3 1525.6,585.3 1540.5,579.5 1555.5,573.7 1570.6,568.2 1585.9,562.9 L1584.1,557.1 1568.5,561.2 1552.8,565.2 1537.2,569.1 1521.6,573.0 1506.0,576.9 1490.5,580.8 1475.0,584.7 1459.6,588.7 1444.1,592.6 1428.7,596.6 1413.4,600.5 1398.0,604.5 1382.7,608.5 1367.4,612.6 1352.1,616.6 1336.9,620.7 1321.6,624.7 1306.4,628.8 1291.2,632.9 1275.9,637.0 1260.7,641.1 1245.5,645.3 1230.3,649.4 1215.1,653.5 1199.9,657.7 1184.7,661.8 1169.5,665.9 1154.3,670.1 1139.0,674.2 1123.8,678.3 1108.5,682.4 1093.2,686.5 1077.9,690.6 1062.6,694.6 1047.3,698.7 1031.9,702.7 1016.5,706.7 1001.1,710.7 985.6,714.6 970.2,718.6 954.6,722.5 939.1,726.3 923.5,730.2 907.8,734.0 892.1,737.7 876.4,741.4 860.6,745.1 844.8,748.7 828.9,752.3 812.9,755.9 796.9,759.3 780.8,762.8 764.7,766.2 748.5,769.5 732.2,772.8 715.9,776.0 699.5,779.1 683.0,782.2 666.4,785.2 649.8,788.2 633.1,791.1 616.3,793.9 599.4,796.6 582.4,799.3 565.3,801.9 548.1,804.4 530.8,806.9 513.4,809.3 495.9,811.6 478.3,813.8 460.6,815.9 442.8,817.9 424.8,819.9 406.7,821.7 388.6,823.5 370.2,825.2 351.8,826.8 333.2,828.3 314.5,829.7 295.6,831.0 276.6,832.2 257.5,833.3 238.2,834.3 218.7,835.2 199.1,836.0 179.3,836.7 159.4,837.3 139.3,837.7 119.0,838.1 98.5,838.3Z" fill="var(--road)"/>
+        <path class="carretera-borde" d="M138.5,1157.6 160.4,1152.8 182.0,1147.8 203.5,1142.8 224.7,1137.6 245.7,1132.3 266.5,1127.0 287.0,1121.5 307.4,1116.0 327.5,1110.3 347.5,1104.6 367.2,1098.8 386.7,1092.9 406.1,1087.0 425.2,1080.9 444.2,1074.8 462.9,1068.6 481.5,1062.3 499.9,1056.0 518.1,1049.6 536.2,1043.1 554.0,1036.6 571.7,1030.0 589.3,1023.4 606.6,1016.7 623.9,1009.9 640.9,1003.1 657.8,996.3 674.6,989.4 691.2,982.5 707.7,975.5 724.0,968.5 740.2,961.4 756.3,954.4 772.3,947.2 788.1,940.1 803.8,932.9 819.4,925.7 834.9,918.5 850.3,911.3 865.5,904.0 880.7,896.7 895.8,889.5 910.8,882.2 925.7,874.8 940.5,867.5 955.2,860.2 969.9,852.9 984.5,845.5 999.0,838.2 1013.4,830.8 1027.8,823.5 1042.2,816.2 1056.4,808.9 1070.7,801.5 1084.9,794.2 1099.0,786.9 1113.1,779.7 1127.2,772.4 1141.3,765.2 1155.3,757.9 1169.3,750.7 1183.3,743.6 1197.3,736.4 1211.3,729.3 1225.3,722.2 1239.3,715.1 1253.2,708.1 1267.2,701.1 1281.2,694.2 1295.3,687.3 1309.3,680.4 1323.4,673.6 1337.5,666.8 1351.6,660.1 1365.8,653.4 1380.0,646.8 1394.2,640.2 1408.5,633.7 1422.9,627.3 1437.3,621.0 1451.8,614.7 1466.4,608.5 1481.0,602.3 1495.7,596.3 1510.4,590.3" fill="none" stroke="var(--road-line)" stroke-width="5" stroke-linecap="round"/>
+        <path class="carretera-borde" d="M101.5,862.4 122.1,861.8 142.5,861.1 162.7,860.3 182.7,859.3 202.6,858.3 222.3,857.2 241.8,855.9 261.2,854.6 280.4,853.1 299.5,851.6 318.4,850.0 337.2,848.2 355.9,846.4 374.4,844.5 392.7,842.4 411.0,840.3 429.1,838.1 447.1,835.9 464.9,833.5 482.7,831.0 500.3,828.5 517.8,825.9 535.2,823.2 552.5,820.4 569.7,817.6 586.8,814.7 603.8,811.7 620.6,808.6 637.4,805.5 654.2,802.3 670.8,799.0 687.3,795.7 703.8,792.3 720.1,788.9 736.4,785.3 752.7,781.8 768.8,778.2 784.9,774.5 800.9,770.8 816.9,767.0 832.8,763.2 848.6,759.3 864.4,755.4 880.1,751.5 895.8,747.5 911.4,743.5 927.0,739.4 942.5,735.3 958.0,731.2 973.4,727.0 988.8,722.8 1004.2,718.6 1019.5,714.4 1034.8,710.1 1050.1,705.9 1065.4,701.6 1080.6,697.3 1095.8,693.0 1111.0,688.6 1126.2,684.3 1141.3,679.9 1156.5,675.6 1171.6,671.2 1186.7,666.9 1201.8,662.5 1216.9,658.2 1232.1,653.8 1247.2,649.5 1262.3,645.1 1277.4,640.8 1292.5,636.5 1307.7,632.2 1322.8,627.9 1338.0,623.6 1353.2,619.4 1368.4,615.1 1383.6,610.9 1398.8,606.7 1414.1,602.5 1429.4,598.4 1444.7,594.3 1460.1,590.1 1475.5,586.1 1490.9,582.0 1506.4,577.9" fill="none" stroke="var(--road-line)" stroke-width="5" stroke-linecap="round"/>
+        <path class="carretera-linea" d="M120.0,1010.0 141.2,1007.3 162.3,1004.4 183.1,1001.5 203.7,998.5 224.1,995.3 244.4,992.1 264.4,988.7 284.3,985.3 304.0,981.7 323.5,978.1 342.8,974.4 362.0,970.6 381.0,966.7 399.8,962.7 418.4,958.6 436.9,954.5 455.3,950.2 473.5,945.9 491.5,941.5 509.4,937.1 527.2,932.5 544.8,927.9 562.2,923.3 579.6,918.6 596.8,913.8 613.8,908.9 630.8,904.0 647.6,899.0 664.3,894.0 680.9,888.9 697.4,883.8 713.8,878.6 730.0,873.3 746.2,868.1 762.3,862.7 778.2,857.4 794.1,852.0 809.9,846.5 825.6,841.0 841.2,835.5 856.7,830.0 872.2,824.4 887.6,818.8 902.9,813.2 918.1,807.5 933.3,801.8 948.4,796.1 963.5,790.4 978.5,784.7 993.4,778.9 1008.3,773.2 1023.2,767.4 1038.0,761.6 1052.8,755.8 1067.5,750.1 1082.2,744.3 1096.9,738.5 1111.5,732.7 1126.1,726.9 1140.7,721.1 1155.3,715.3 1169.9,709.6 1184.5,703.8 1199.0,698.1 1213.6,692.4 1228.1,686.6 1242.6,681.0 1257.2,675.3 1271.8,669.7 1286.3,664.0 1300.9,658.4 1315.5,652.9 1330.1,647.3 1344.8,641.9 1359.5,636.4 1374.2,631.0 1388.9,625.6 1403.7,620.2 1418.5,614.9 1433.4,609.7 1448.3,604.5 1463.2,599.3 1478.2,594.2 1493.3,589.1 1508.4,584.1" fill="none" stroke="var(--road-line)" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="hero__tx">
       <span class="eyebrow entra" style="animation-delay:.05s" data-i="hero_eyebrow">Transport and tours from Santiago</span>
@@ -1823,12 +1812,8 @@ body.cambiando{opacity:.55;transition:opacity .2s}
     $("#pasos").classList.add("visto");
   }
 
-  // Escena del hero: en pantallas angostas se encuadra la carretera; con el puntero, la cordillera se mueve en capas.
+  // Escena del hero (cordillera, sol y carretera del logo): con el puntero, las capas se mueven un poco.
   var escena = $("#escena"), capas = $$(".capa", escena);
-  var angosta = window.matchMedia("(max-width: 760px)");
-  function encuadre(){ escena.setAttribute("viewBox", angosta.matches ? "780 -40 740 800" : "0 0 1600 900"); }
-  encuadre();
-  if(angosta.addEventListener) angosta.addEventListener("change", encuadre);
   if(!reducir() && window.matchMedia("(pointer: fine)").matches){
     var hero = $(".hero"), pendiente = false, px = 0, py = 0;
     hero.addEventListener("pointermove", function(e){
