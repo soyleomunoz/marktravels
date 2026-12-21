@@ -33,6 +33,9 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   el arco rojo del sol asomando y las aves (`svg.esc-cordillera`); abajo la carretera negra con bordes y líneas blancas
   (`svg.esc-ruta`). El texto y los botones van alineados a la izquierda, donde en el logo está MARK. Alturas en
   `--cord-h` y `--ruta-h`. La geometría se genera con un script (curva de Bézier); no editar los puntos a mano.
+- Montañas y sol (pedido de Leonardo, 21 dic 2026): trazados del logo con `tools/trazar_logo.py` (verde #0c502b con la
+  nieve blanca del logo; sol con borde rojo e interior blanco). Son exactamente iguales en modo oscuro y claro
+  (`--mt`, `--snow` y `--sun-fill` tienen el mismo valor en ambos). No redibujarlas a mano.
   Sin guiones largos (—) en ningún texto.
 - Dirección visual (revisión de dic 2026): oscura de agencia con el rojo y verde del logo. Detalle en DESIGN.md.
   - Nav: píldora flotante (`.nav__in`); se vuelve de vidrio al hacer scroll (`.nav.fija`). En 1080px o menos el menú
