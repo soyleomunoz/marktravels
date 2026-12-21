@@ -35,7 +35,7 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   `--cord-h` y `--ruta-h`. La geometría se genera con un script (curva de Bézier); no editar los puntos a mano.
 - Montañas (pedido de Leonardo, 21 dic 2026, último ajuste, con imagen del logo): exactamente la cordillera, el sol y los
   2 cóndores del logo, trazados con `tools/trazar_logo.py` (verde #0c502b con su nieve blanca, sol con borde rojo e
-  interior blanco). viewBox -120 138 1840 264 con `meet`: cordillera centrada con el mismo espacio a cada lado, cóndores movidos a la izquierda (translate) sobre la montaña derecha: se ve el dibujo completo, sin recortes ni deformación. La cima
+  interior blanco). viewBox -130.5 138 1840 264 con `meet`: cordillera centrada con el mismo espacio a cada lado; las laderas de los extremos bajan hasta la misma línea base (y=400), sin corte, y la base termina en línea limpia sin degradado (pedido de Leonardo, 21 dic 2026), cóndores movidos a la izquierda (translate) sobre la montaña derecha: se ve el dibujo completo, sin recortes ni deformación. La cima
   queda siempre bajo el menú (el svg empieza en `--nav-h + 28px`). Montañas iguales en ambos modos; los cóndores son
   negros en modo claro y gris claro en oscuro para que se vean.
   Sin guiones largos (—) en ningún texto.
