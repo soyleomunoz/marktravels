@@ -352,7 +352,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 @media (max-width:380px){.idioma{padding:0 6px;font-size:.7rem}.marca img{height:30px}}
 
 /* ============ Hero ============ */
-.hero{--cord-h:clamp(190px,21vw,310px);--ruta-h:clamp(210px,23vw,350px);position:relative;min-height:min(100dvh, calc(var(--nav-h) + var(--cord-h) + 640px));display:flex;align-items:flex-start;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + 30px + var(--cord-h)) 0 calc(var(--ruta-h) * .5)}
+.hero{--cord-h:clamp(190px,24vw,380px);--ruta-h:clamp(210px,23vw,520px);position:relative;min-height:min(100dvh, calc(var(--nav-h) + var(--cord-h) + 640px));display:flex;align-items:flex-start;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + 18px + var(--cord-h)) 0 calc(var(--ruta-h) * .5)}
 .hero > .wrap{width:100%}
 .escena{position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--bg)}
 .esc-cordillera{position:absolute;left:0;top:calc(var(--nav-h) + 6px);width:100%;height:var(--cord-h)}
@@ -382,7 +382,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 @keyframes sube{to{transform:none}}
 @keyframes entra{to{opacity:1;transform:none}}
 @media (max-width:760px){
-  .hero{--cord-h:96px;--ruta-h:200px;min-height:min(100svh, calc(var(--nav-h) + var(--cord-h) + 640px));padding-bottom:calc(var(--ruta-h) * .62)}
+  .hero{--cord-h:112px;--ruta-h:200px;min-height:min(100svh, calc(var(--nav-h) + var(--cord-h) + 640px));padding-bottom:calc(var(--ruta-h) * .62)}
 }
 
 /* ============ Sernatur ============ */
@@ -724,7 +724,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
 <!-- ============ HERO: escena animada de cordillera y carretera (colores del logo) ============ -->
 <section class="hero" id="inicio" aria-labelledby="hero-t">
   <div class="escena" id="escena" aria-hidden="true">
-    <svg class="esc-cordillera" viewBox="0 100 1600 330" preserveAspectRatio="xMidYMax meet" focusable="false">
+    <svg class="esc-cordillera" viewBox="0 100 1600 330" preserveAspectRatio="xMidYMax slice" focusable="false">
       <defs>
         <linearGradient id="pie" x1="0" y1="0" x2="0" y2="1"><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <mask id="m-pie" maskUnits="userSpaceOnUse" x="0" y="100" width="1600" height="330"><rect x="0" y="100" width="1600" height="298" fill="url(#pie)"/></mask>
