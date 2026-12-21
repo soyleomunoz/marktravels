@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="pt" href="https://soyleomunoz.github.io/marktravels/pt/">
 <link rel="alternate" hreflang="x-default" href="https://soyleomunoz.github.io/marktravels/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0c0d0e">
+<meta name="theme-color" content="#1b1e21">
 <script>
 /* Cada idioma tiene su propia dirección: ./ (español), en/ (inglés) y pt/ (portugués).
    en/ y pt/ se generan desde este archivo con tools/generar_idiomas.py.
@@ -124,37 +124,38 @@ var IDIOMA_PAGINA = "es";
 }
 [data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0c0d0e;--bg2:#131517;--bg3:#1b1e21;
-  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
-  --tx:#e9e8e3;--mu:#a5aaa6;--hd:#f7f6f2;
+  --bg:#1b1e21;--bg2:#22262a;--bg3:#2a2f33;
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.17);
+  --tx:#dcdbd5;--mu:#a3a8a4;--hd:#eceae4;
   --red:#e3141f;--red-h:#f2303a;--red-tx:#ff5a61;
   --green:#00602e;--green-tx:#3cc47a;--green-soft:rgba(0,96,46,.28);
   --on-red:#ffffff;
-  --sky-a:#0c0d0e;--sky-b:#0c0d0e;--sun:#e3141f;
-  --mt:#1b6337;--snow:#eef2ef;--bird:#c9cdd0;
-  --road:#060708;--road-line:#f4f2ee;
+  --sky-a:#1b1e21;--sky-b:#1b1e21;--sun:#e3141f;
+  --mt:#1b6337;--snow:#e4e8e5;--bird:#b9bec1;
+  --road:#101214;--road-line:#e9e7e1;
   --scrim:none;
-  --shadow:0 24px 60px -28px rgba(0,0,0,.75);
+  --shadow:0 24px 60px -28px rgba(0,0,0,.6);
   --logo-dark:block;--logo-light:none;
   --grano:.07;--shell:rgba(255,255,255,.035);--hi:inset 0 1px 0 rgba(255,255,255,.06);
 }
 [data-theme="light"]{
   color-scheme:light;
-  --bg:#f6f6f3;--bg2:#ffffff;--bg3:#ecede9;
-  --line:rgba(12,13,14,.1);--line2:rgba(12,13,14,.18);
-  --tx:#23272a;--mu:#596160;--hd:#0c0d0e;
+  --bg:#e8e7e1;--bg2:#f0efea;--bg3:#dddcd5;
+  --line:rgba(27,30,33,.12);--line2:rgba(27,30,33,.2);
+  --tx:#2b3033;--mu:#555d5c;--hd:#1d2124;
   --red:#c8101b;--red-h:#ad0d17;--red-tx:#b00d17;
   --green:#00602e;--green-tx:#00602e;--green-soft:rgba(0,96,46,.12);
   --on-red:#ffffff;
-  --sky-a:#f6f6f3;--sky-b:#f6f6f3;--sun:#e00013;
-  --mt:#1d6a3a;--snow:#ffffff;--bird:#1a1a1a;
-  --road:#111213;--road-line:#ffffff;
+  --sky-a:#e8e7e1;--sky-b:#e8e7e1;--sun:#e00013;
+  --mt:#1d6a3a;--snow:#f0efea;--bird:#2b3033;
+  --road:#1d2124;--road-line:#f0efea;
   --scrim:none;
   --shadow:0 24px 60px -30px rgba(20,30,25,.35);
   --logo-dark:none;--logo-light:block;
-  --grano:.05;--shell:rgba(12,13,14,.035);--hi:inset 0 1px 0 rgba(255,255,255,.7);
+  --grano:.05;--shell:rgba(27,30,33,.04);--hi:inset 0 1px 0 rgba(255,255,255,.45);
 }
 *,*::before,*::after{box-sizing:border-box}
+html.cambia-tema,html.cambia-tema *,html.cambia-tema *::before,html.cambia-tema *::after{transition:background-color .45s var(--ease-io),color .45s var(--ease-io),border-color .45s var(--ease-io),fill .45s var(--ease-io),stroke .45s var(--ease-io),box-shadow .45s var(--ease-io)!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 /* Móvil: sin desplazamiento horizontal de la página (red de seguridad) */
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
@@ -314,8 +315,8 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .cel p{color:var(--mu);font-size:.98rem;max-width:42ch}
 .cel__ic{position:absolute;top:24px;left:28px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg3);color:var(--hd)}
 .cel__ic .ic{width:26px;height:26px}
-.c-tur{grid-column:span 3;grid-row:span 2;background:radial-gradient(120% 80% at 85% 0%,rgba(227,20,31,.55),transparent 60%),linear-gradient(160deg,#1d0b0d,#0d0b0c 70%);border-color:rgba(227,20,31,.35)}
-[data-theme="light"] .c-tur{background:radial-gradient(120% 80% at 85% 0%,rgba(224,0,19,.22),transparent 60%),linear-gradient(160deg,#fff5f4,#ffffff 70%);border-color:rgba(200,16,27,.25)}
+.c-tur{grid-column:span 3;grid-row:span 2;background:radial-gradient(120% 80% at 85% 0%,rgba(227,20,31,.55),transparent 60%),linear-gradient(160deg,#2b1719,#1f1d1f 70%);border-color:rgba(227,20,31,.35)}
+[data-theme="light"] .c-tur{background:radial-gradient(120% 80% at 85% 0%,rgba(224,0,19,.22),transparent 60%),linear-gradient(160deg,#f3e6e3,#f0efea 70%);border-color:rgba(200,16,27,.25)}
 .c-tur h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900}
 .c-tur .cel__ic{background:var(--red);color:#fff}
 .c-tur svg.cordillera{position:absolute;right:-6%;top:12%;width:86%;opacity:.9;z-index:-1}
@@ -400,7 +401,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .unete h2{color:#fff;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:900;max-width:14ch}
 .unete__lead{color:rgba(255,255,255,.9);font-size:1.1rem;max-width:52ch;margin-top:16px}
 .opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px;max-width:860px}
-.opcion{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--r-card);background:rgba(12,13,14,.28);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.opcion{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--r-card);background:rgba(27,30,33,.26);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .opcion .ic.grande{width:40px;height:40px}
 .opcion h3{color:#fff;font-size:1.35rem;font-weight:800}
 .opcion p{color:rgba(255,255,255,.88);font-size:.98rem;flex:1}
@@ -1638,10 +1639,11 @@ body.cambiando{opacity:.55;transition:opacity .2s}
     var oscuro = raizDoc.getAttribute("data-theme") !== "light";
     botonTema.setAttribute("aria-label", T(oscuro ? "js_theme_light" : "js_theme_dark"));
     var meta = $('meta[name="theme-color"]');
-    if(meta) meta.setAttribute("content", oscuro ? "#0c0d0e" : "#f6f6f3");
+    if(meta) meta.setAttribute("content", oscuro ? "#1b1e21" : "#e8e7e1");
   }
   botonTema.addEventListener("click", function(){
     var nuevo = raizDoc.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if(!reducir()){ raizDoc.classList.add("cambia-tema"); clearTimeout(botonTema._t); botonTema._t = setTimeout(function(){ raizDoc.classList.remove("cambia-tema"); }, 520); }
     raizDoc.setAttribute("data-theme", nuevo);
     guardar("mt-tema", nuevo);
     pintarTema();

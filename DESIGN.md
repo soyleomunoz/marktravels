@@ -7,10 +7,11 @@ Oscura, sobria y con textura de grano fino. Transmite empresa de transporte orde
 Nada de degradados morados ni efectos neón.
 
 ## Color
-- Fondo oscuro `--bg` (`#0c0d0e`), casi negro; superficies `--bg2` y `--bg3` un poco más claras.
+- Fondo oscuro `--bg` (`#1b1e21`), gris carbón suave; superficies `--bg2` y `--bg3` un poco más claras.
 - Rojo de marca `#e3141f` (acciones principales, acentos); verde de marca `#00602e` y su versión legible `--green-tx`.
 - Un solo acento por bloque: rojo para acciones, verde para Sernatur y datos de confianza.
-- Modo claro: mismos tokens sobre fondo claro `#f6f6f3`, con el logo blanco.
+- Modo claro: mismos tokens sobre gris cálido `#e8e7e1` (nunca blanco puro), con el logo blanco.
+- Ningún modo usa negro ni blanco puros; el cambio entre modos se funde en 0,45 s.
 
 ## Tipografía
 - Títulos: Archivo 800/900, interlineado ajustado y tracking negativo. Máximo 2 a 3 líneas en el hero.

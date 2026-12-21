@@ -23,6 +23,10 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 - Colores del logo: rojo #e00013 / #e3141f, verde #00602e, blanco y negro. Modo oscuro por defecto (logo oscuro,
   `img/logo-dark-*`) y modo claro (logo sobre fondo blanco, `img/logo-light-*`), con el botón `#tema`
   (se guarda en localStorage `mt-tema`). Las variables de cada modo están en `[data-theme="dark"]` y `[data-theme="light"]`.
+- Modos suaves (pedido de Leonardo, 21 dic 2026): ni muy oscuro ni muy claro. Oscuro en gris carbón (`--bg:#1b1e21`),
+  claro en gris cálido (`--bg:#e8e7e1`), sin negro ni blanco puros en fondos ni textos. Al cambiar de modo los colores
+  se funden en 0,45 s (clase `cambia-tema`, salvo con reduced-motion). Mantener contraste AA (texto ≥ 4,5:1).
+  Las páginas del blog usan los colores del modo oscuro desde `tools/blog.config.json` (`tema`).
 - Tipografías alojadas: Archivo (títulos) y Figtree (textos), en assets/fonts. Íconos: sprite de Phosphor Icons (MIT)
   al inicio del body (`<symbol id="i-...">`).
 - Hero: igual al logo sin la palabra MARK (pedido de Leonardo, 21 dic 2026). Arriba la cordillera verde con vetas de nieve,
