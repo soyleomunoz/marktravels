@@ -52,9 +52,11 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   - Entradas `.rv` con desenfoque suave; `prefers-reduced-motion` las deja quietas.
   - index.html se edita directamente (ya no hay piezas aparte).
 
-- Botones flotantes (pedido de Leonardo, 23 dic 2026): en celular (760px o menos) el de WhatsApp y el de GestixPro se
-  ocultan mientras se ve la sección principal y aparecen al llegar a la sección Sernatur (clase `en-hero` en <html>,
-  IntersectionObserver). En escritorio se ven siempre.
+- Botones flotantes (pedido de Leonardo, 23 dic 2026): en pantallas de 760 px o menos, WhatsApp, "Desarrollado por GestixPro"
+  y el botón de subir se ocultan mientras se ve la sección principal (clase `en-hero` en <html>, puesta desde el <head>).
+  Aparecen cuando la franja Sernatur pasa el 65 % de la pantalla; se calcula con scroll pasivo + requestAnimationFrame
+  (también en pageshow y resize), no con IntersectionObserver, para que Safari de iPhone se comporte igual. En celular
+  WhatsApp no lleva animación de entrada (su opacidad animada pisaba el ocultado). En escritorio se ven como siempre.
 - Modo claro u oscuro en celular (pedido de Leonardo, 23 dic 2026): además del botón redondo del menú superior, el menú
   abierto lleva `#tema-menu` con texto ("Cambiar a modo claro/oscuro", claves js_theme_*), que llama a `#tema`.
 

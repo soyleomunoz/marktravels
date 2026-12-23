@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://soyleomunoz.github.io/marktravels/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1e21">
+<script>document.documentElement.classList.add("en-hero");</script>
 <script>
 /* Cada idioma tiene su propia dirección: ./ (español), en/ (inglés) y pt/ (portugués).
    en/ y pt/ se generan desde este archivo con tools/generar_idiomas.py.
@@ -668,8 +669,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 0;m
 .gx-badge:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
 .gx-badge svg{width:15px;height:15px}
 /* Celular: los botones flotantes se esconden mientras se ve la sección principal y aparecen al bajar a la siguiente (pedido de Leonardo, 23 dic 2026) */
-.wa,.gx-badge{transition:opacity .35s var(--ease-out),visibility .35s,translate .35s var(--ease-out)}
-@media (max-width:760px){html.en-hero .wa,html.en-hero .gx-badge{opacity:0;visibility:hidden;pointer-events:none;translate:0 16px}}
+.wa,.gx-badge{transition:opacity .35s var(--ease-out),visibility .35s,transform .35s var(--ease-out),box-shadow .3s}
+@media (max-width:760px){.wa{animation:none}html.en-hero .wa,html.en-hero .gx-badge,html.en-hero .arriba{opacity:0!important;visibility:hidden!important;pointer-events:none;-webkit-transform:translateY(16px);transform:translateY(16px)}}
 @media (max-width:620px){.gx-badge{font-size:.7rem;padding:7px 11px;left:12px;bottom:24px}.wa{right:14px;bottom:16px;width:56px;height:56px}.arriba{right:18px;bottom:88px}}
 
 /* Aviso de cookies (solo con IDs de publicidad) */
@@ -1819,12 +1820,18 @@ body.cambiando{opacity:.55;transition:opacity .2s}
 
   // Celular: botones flotantes ocultos mientras se ve la sección principal; aparecen al llegar a la sección siguiente.
   (function(){
-    var sig = $(".sernatur"); if(!sig || !("IntersectionObserver" in window)) return;
-    raizDoc.classList.add("en-hero");
-    new IntersectionObserver(function(es){
-      var e = es[0];
-      raizDoc.classList.toggle("en-hero", !(e.isIntersecting || e.boundingClientRect.top < 0));
-    }, { rootMargin: "0px 0px -35% 0px" }).observe(sig);
+    var sig = $(".sernatur"), pend = false;
+    if(!sig){ raizDoc.classList.remove("en-hero"); return; }
+    function revisar(){
+      pend = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      raizDoc.classList.toggle("en-hero", sig.getBoundingClientRect().top > alto * 0.65);
+    }
+    function pedir(){ if(!pend){ pend = true; requestAnimationFrame(revisar); } }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    window.addEventListener("pageshow", revisar);
+    revisar();
   })();
 
   /* ================= MODO DE COLOR ================= */
