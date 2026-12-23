@@ -324,6 +324,8 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .tema:hover{border-color:var(--hd)}
 .tema:active{transform:scale(.94)}
 .tema .ic{width:19px;height:19px}
+.tema-menu{display:none}
+[data-theme="dark"] .tema-menu .i-moon,[data-theme="light"] .tema-menu .i-sun{display:none}
 [data-theme="dark"] .tema .i-moon{display:none}
 [data-theme="light"] .tema .i-sun{display:none}
 .nav .btn{min-height:42px;padding:0 18px;font-size:.92rem}
@@ -340,6 +342,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 12px)}
   .nav.abierta .menu a{opacity:1;transform:none}
   .nav.abierta .menu a:nth-child(2){transition-delay:.05s}.nav.abierta .menu a:nth-child(3){transition-delay:.1s}.nav.abierta .menu a:nth-child(4){transition-delay:.15s}.nav.abierta .menu a:nth-child(5){transition-delay:.2s}.nav.abierta .menu a:nth-child(6){transition-delay:.25s}
   .burger{display:grid}
+  .tema-menu{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 20px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--hd);font-family:var(--ff-t);font-weight:700;font-size:1rem;cursor:pointer;opacity:0;transform:translateY(28px);transition:opacity .5s var(--ease-out) .3s,transform .6s var(--ease-out) .3s}
+  .tema-menu .ic{width:20px;height:20px}
+  .nav.abierta .tema-menu{opacity:1;transform:none}
+  .tema-menu:active{scale:.97}
   .herr{margin-left:auto}
   .menu + .herr{margin-left:0}
 }
@@ -706,6 +712,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
       <a href="#unete" data-i="nav_unete">Junte-se à equipe</a>
       <a href="#blog" data-i="nav_blog">Blog</a>
       <a href="#contacto" data-i="nav_contacto">Contato</a>
+      <button class="tema-menu" id="tema-menu" type="button"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><span>Cambiar a modo claro</span></button>
     </nav>
     <div class="herr">
       <div class="idiomas" role="group" aria-label="Idioma" data-ia="aria-label:lang_label">
@@ -1825,6 +1832,7 @@ body.cambiando{opacity:.55;transition:opacity .2s}
   function pintarTema(){
     var oscuro = raizDoc.getAttribute("data-theme") !== "light";
     botonTema.setAttribute("aria-label", T(oscuro ? "js_theme_light" : "js_theme_dark"));
+    var tm = $("#tema-menu"); if(tm) $("span", tm).textContent = T(oscuro ? "js_theme_light" : "js_theme_dark");
     var meta = $('meta[name="theme-color"]');
     if(meta) meta.setAttribute("content", oscuro ? "#1b1e21" : "#e8e7e1");
   }
@@ -1835,6 +1843,8 @@ body.cambiando{opacity:.55;transition:opacity .2s}
     guardar("mt-tema", nuevo);
     pintarTema();
   });
+  // En celular y tableta, el menú abierto también tiene el botón de modo claro u oscuro.
+  if($("#tema-menu")) $("#tema-menu").addEventListener("click", function(){ botonTema.click(); });
   pintarTema();
 
   /* ================= IDIOMA ================= */
