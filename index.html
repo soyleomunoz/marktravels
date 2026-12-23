@@ -554,6 +554,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 0;m
 .gx-badge{position:fixed;left:16px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--green));color:#fff;font-family:var(--ff-t);font-weight:700;font-size:.8rem;text-decoration:none;box-shadow:0 12px 26px -12px rgba(0,0,0,.6);transition:transform .3s var(--ease),box-shadow .3s}
 .gx-badge:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(0,0,0,.7)}
 .gx-badge svg{width:15px;height:15px}
+/* Celular: los botones flotantes se esconden mientras se ve la sección principal y aparecen al bajar a la siguiente (pedido de Leonardo, 23 dic 2026) */
+.wa,.gx-badge{transition:opacity .35s var(--ease-out),visibility .35s,translate .35s var(--ease-out)}
+@media (max-width:760px){html.en-hero .wa,html.en-hero .gx-badge{opacity:0;visibility:hidden;pointer-events:none;translate:0 16px}}
 @media (max-width:620px){.gx-badge{font-size:.7rem;padding:7px 11px;left:12px;bottom:24px}.wa{right:14px;bottom:16px;width:56px;height:56px}.arriba{right:18px;bottom:88px}}
 
 /* Aviso de cookies (solo con IDs de publicidad) */
@@ -1699,6 +1702,16 @@ body.cambiando{opacity:.55;transition:opacity .2s}
     a.target = "_blank"; a.rel = "noopener";
     a.addEventListener("click", function(){ evento("Contact"); });
   });
+
+  // Celular: botones flotantes ocultos mientras se ve la sección principal; aparecen al llegar a la sección siguiente.
+  (function(){
+    var sig = $(".sernatur"); if(!sig || !("IntersectionObserver" in window)) return;
+    raizDoc.classList.add("en-hero");
+    new IntersectionObserver(function(es){
+      var e = es[0];
+      raizDoc.classList.toggle("en-hero", !(e.isIntersecting || e.boundingClientRect.top < 0));
+    }, { rootMargin: "0px 0px -35% 0px" }).observe(sig);
+  })();
 
   /* ================= MODO DE COLOR ================= */
   var botonTema = $("#tema");

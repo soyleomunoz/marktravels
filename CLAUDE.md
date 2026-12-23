@@ -52,6 +52,10 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
   - Entradas `.rv` con desenfoque suave; `prefers-reduced-motion` las deja quietas.
   - index.html se edita directamente (ya no hay piezas aparte).
 
+- Botones flotantes (pedido de Leonardo, 23 dic 2026): en celular (760px o menos) el de WhatsApp y el de GestixPro se
+  ocultan mientras se ve la sección principal y aparecen al llegar a la sección Sernatur (clase `en-hero` en <html>,
+  IntersectionObserver). En escritorio se ven siempre.
+
 ## Idiomas (español, inglés y portugués)
 
 - index.html (español) es la única fuente. Cada texto traducible lleva `data-i="clave"` (o `data-ia="atributo:clave"`)
