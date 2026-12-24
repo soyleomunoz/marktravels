@@ -14,6 +14,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1b1e21">
 <script>document.documentElement.classList.add("en-hero");</script>
+<script>/* Amanecer y atardecer reales de Santiago, calculados en el navegador (sin API ni ubicación del visitante). */
+window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66,e=[],n0=Math.round(t/864e5+2440587.5-2451545);for(var n=n0-1;n<=n0+1;n++){var J=n-g/360,M=(357.5291+.98560028*J)%360*r,C=1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M),L=(M/r+C+282.9372)%360*r,T=2451545+J+.0053*Math.sin(M)-.0069*Math.sin(2*L),s=Math.sin(L)*Math.sin(23.4397*r),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*s)/(Math.cos(f)*Math.cos(Math.asin(s))))/(2*Math.PI);e.push([(T-w-2440587.5)*864e5,"light"],[(T+w-2440587.5)*864e5,"dark"])}e.sort(function(a,b){return a[0]-b[0]});var o={tema:"dark",prox:t+36e5};for(var i=0;i<e.length;i++){if(e[i][0]<=t)o.tema=e[i][1];else{o.prox=e[i][0];break}}return o};window.TEMA_ELEGIDO=function(k){var a=TEMA_SOL(Date.now()),s=null;try{s=localStorage.getItem(k)}catch(x){}if(s){var p=s.split("@");if(p[1]&&+p[1]>Date.now()&&+p[1]-Date.now()<1728e5)return{tema:p[0],prox:+p[1],manual:1}}return a};</script>
 <script>
 /* Cada idioma tiene su propia dirección: ./ (español), en/ (inglés) y pt/ (portugués).
    en/ y pt/ se generan desde este archivo con tools/generar_idiomas.py.
@@ -32,10 +34,8 @@ var IDIOMA_PAGINA = "pt";
       location.replace(raiz + (destino === "es" ? "" : destino + "/") + (s ? "?" + s : "") + location.hash);
     }
   }catch(e){}
-  /* Modo de color: oscuro por defecto (colores del logo oscuro); el visitante puede pasar al claro. */
-  var t = null;
-  try{ t = localStorage.getItem("mt-tema"); }catch(e){}
-  document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  /* Modo de color según el sol de Santiago: claro desde el amanecer, oscuro desde el atardecer (TEMA_SOL, abajo). */
+  document.documentElement.setAttribute("data-theme", TEMA_ELEGIDO("mt-tema").tema);
 })();
 </script>
 <meta property="og:type" content="website">
@@ -1847,9 +1847,19 @@ body.cambiando{opacity:.55;transition:opacity .2s}
     var nuevo = raizDoc.getAttribute("data-theme") === "light" ? "dark" : "light";
     if(!reducir()){ raizDoc.classList.add("cambia-tema"); clearTimeout(botonTema._t); botonTema._t = setTimeout(function(){ raizDoc.classList.remove("cambia-tema"); }, 520); }
     raizDoc.setAttribute("data-theme", nuevo);
-    guardar("mt-tema", nuevo);
+    // La elección del visitante dura hasta el próximo amanecer o atardecer.
+    guardar("mt-tema", nuevo + "@" + TEMA_SOL(Date.now()).prox);
     pintarTema();
   });
+  // El modo sigue al sol aunque la página siga abierta: se revisa cada 30 s y al volver a la pestaña.
+  function temaSegunSol(){
+    var e = TEMA_ELEGIDO("mt-tema"); if(e.tema === raizDoc.getAttribute("data-theme")) return;
+    if(!reducir() && !document.hidden){ raizDoc.classList.add("cambia-tema"); setTimeout(function(){ raizDoc.classList.remove("cambia-tema"); }, 520); }
+    raizDoc.setAttribute("data-theme", e.tema); pintarTema();
+  }
+  setInterval(temaSegunSol, 30000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) temaSegunSol(); });
+  window.addEventListener("pageshow", temaSegunSol);
   // En celular y tableta, el menú abierto también tiene el botón de modo claro u oscuro.
   if($("#tema-menu")) $("#tema-menu").addEventListener("click", function(){ botonTema.click(); });
   pintarTema();

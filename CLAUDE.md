@@ -60,6 +60,11 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 - Modo claro u oscuro en celular (pedido de Leonardo, 23 dic 2026): además del botón redondo del menú superior, el menú
   abierto lleva `#tema-menu` con texto ("Cambiar a modo claro/oscuro", claves js_theme_*), que llama a `#tema`.
 
+- Modo según el sol (pedido de Leonardo, 24 dic 2026): `TEMA_SOL` en el <head> calcula el amanecer y el atardecer reales de
+  Santiago en el navegador (sin API ni ubicación del visitante): claro desde el amanecer, oscuro desde el atardecer, revisado
+  cada 30 s y al volver a la pestaña. El botón guarda `mt-tema` = "light@<ms>" o "dark@<ms>", que vale hasta el próximo
+  amanecer o atardecer. El clima real fue solo una consulta: no está hecho.
+
 ## Idiomas (español, inglés y portugués)
 
 - index.html (español) es la única fuente. Cada texto traducible lleva `data-i="clave"` (o `data-ia="atributo:clave"`)
